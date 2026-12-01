@@ -1,0 +1,21 @@
+{
+  "name": "serverless-ai-chatbot",
+  "version": "1.0.0",
+  "description": "Serverless AI chatbot powered by a Node.js Chat Completions handler and responsive web UI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "serverless",
+    "ai",
+    "chatbot",
+    "openai",
+    "vercel"
+  ],
+  "license": "MIT"
+}

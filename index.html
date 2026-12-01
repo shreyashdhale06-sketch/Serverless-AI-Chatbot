@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Serverless AI Chatbot powered by a Node.js Chat Completions serverless endpoint." />
+  <title>Serverless AI Chatbot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <header class="chat-header">
+      <div class="chat-header__brand">
+        <span class="chat-header__icon" aria-hidden="true">AI</span>
+        <div>
+          <h1 class="chat-header__title">Serverless AI Chatbot</h1>
+          <p class="chat-header__subtitle">Node.js Serverless Function &middot; <code>POST /api/chat</code></p>
+        </div>
+      </div>
+
+      <div class="chat-header__actions">
+        <span class="status-badge" id="model-badge">gpt-4o-mini</span>
+        <button type="button" class="btn btn--secondary" id="clear-btn">Clear Chat</button>
+      </div>
+    </header>
+
+    <main class="chat-main">
+      <!-- Starter Prompt Chips -->
+      <div class="starter-prompts" id="starter-prompts" aria-label="Suggested starter prompts">
+        <button type="button" class="prompt-chip" data-prompt="Explain how a serverless function handles cold starts in 3 bullet points.">
+          Explain serverless cold starts
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Draft a concise checklist for securing an LLM API endpoint in production.">
+          LLM API security checklist
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Write a 4-line haiku about clean JavaScript code.">
+          Haiku about clean JS
+        </button>
+      </div>
+
+      <!-- Conversation Thread -->
+      <section
+        class="messages-container"
+        id="messages"
+        aria-label="Chat conversation"
+        aria-live="polite"
+      >
+        <article class="message message--assistant">
+          <div class="message__meta">
+            <span class="message__role">Assistant</span>
+            <span class="message__time">Ready</span>
+          </div>
+          <div class="message__bubble">
+            Hello! Ask me anything or pick a starter prompt above. Your recent conversation context is sent securely to <code>/api/chat</code>.
+          </div>
+        </article>
+      </section>
+
+      <!-- Error Banner -->
+      <div class="error-banner" id="error-banner" role="alert" hidden>
+        <span id="error-text"></span>
+        <button type="button" class="error-banner__close" id="dismiss-error" aria-label="Dismiss error">&times;</button>
+      </div>
+    </main>
+
+    <footer class="chat-footer">
+      <form class="composer" id="chat-form" novalidate>
+        <label class="sr-only" for="message-input">Message</label>
+        <textarea
+          id="message-input"
+          class="composer__input"
+          rows="1"
+          maxlength="2000"
+          placeholder="Type your message... (Enter to send, Shift+Enter for new line)"
+          required
+        ></textarea>
+        <div class="composer__controls">
+          <span class="char-counter" id="char-counter">0 / 2000</span>
+          <button type="submit" class="btn btn--primary" id="send-btn">Send</button>
+        </div>
+      </form>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
